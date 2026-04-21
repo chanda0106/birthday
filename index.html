@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Papa | From Chanda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c5a059;
+            --deep-plum: #2c1a1a;
+            --soft-cream: #fdfaf5;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--deep-plum);
+            color: var(--white);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- ATTRACTIVE ANIMATED BACKGROUND --- */
+        .background-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #4a2c2c 0%, #1a0f0f 100%);
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        /* Floating Bokeh Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.4;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .orb-1 { width: 400px; height: 400px; background: var(--gold); top: -10%; left: -10%; animation-delay: 0s; }
+        .orb-2 { width: 500px; height: 500px; background: #6d4c41; bottom: -10%; right: -10%; animation-delay: -5s; }
+        .orb-3 { width: 300px; height: 300px; background: #a1887f; top: 40%; left: 30%; animation-delay: -10s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, 50px) scale(1.1); }
+            66% { transform: translate(-20px, -40px) scale(0.9); }
+        }
+
+        /* --- UI COMPONENTS --- */
+        #journey-container { width: 100%; max-width: 900px; position: relative; height: 100%;}
+
+        .page {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -40%);
+            width: 90%;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            z-index: 1;
+        }
+
+        .page.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 40px;
+            padding: 60px 40px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        p { font-size: 1.1rem; line-height: 1.8; color: #d1ccc0; margin-bottom: 30px; }
+
+        /* Memory Frames */
+        .photo-wrap {
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .photo-wrap::before {
+            content: '';
+            position: absolute;
+            inset: -10px;
+            border: 1px solid var(--gold);
+            border-radius: 25px;
+            z-index: -1;
+        }
+
+        .memory-img {
+            width: 320px; height: 320px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 8px solid var(--white);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        /* Premium Buttons */
+        .btn {
+            padding: 18px 45px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.4s;
+            margin: 10px;
+            position: relative;
+            z-index: 2; /* Ensures buttons are above hearts */
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--deep-plum);
+            box-shadow: 0 10px 20px rgba(197, 160, 89, 0.2);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(197, 160, 89, 0.4);
+            background: #e0bb75;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+        }
+
+        .signature {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.6rem;
+            color: var(--gold);
+            margin-top: 20px;
+        }
+
+        /* --- CASCADING HEARTS ANIMATION (PAGE 4 ONLY) --- */
+        #hearts-container {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; /* Allows clicks to pass through */
+            overflow: hidden;
+            z-index: -1; /* Behind the card on page 4 */
+            display: none; /* Hidden by default */
+        }
+
+        .heart {
+            position: absolute;
+            background-color: var(--gold);
+            display: inline-block;
+            height: 30px;
+            margin: 0 10px;
+            transform: rotate(-45deg);
+            width: 30px;
+            animation: heartFall 5s ease-out;
+            opacity: 0;
+        }
+
+        .heart:before, .heart:after {
+            content: "";
+            background-color: var(--gold);
+            border-radius: 50%;
+            height: 30px;
+            position: absolute;
+            width: 30px;
+        }
+
+        .heart:before { top: -15px; left: 0; }
+        .heart:after { left: 15px; top: 0; }
+
+        @keyframes heartFall {
+            0% { transform: translateY(-50px) rotate(-45deg); opacity: 1; }
+            80% { opacity: 0.5; }
+            100% { transform: translateY(110vh) rotate(-45deg); opacity: 0; }
+        }
+
+        audio { display: none; }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="audio.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="background-container">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div id="journey-container">
+        <section class="page active" id="page1">
+            <div class="card">
+                <p style="text-transform: uppercase; letter-spacing: 4px; color: var(--gold);">April 22</p>
+                <h1>Happy Birthday, Papa!</h1>
+                <p>You’ve spent your life being our hero. Today, I want to take you through a few reasons why you are so loved. This journey is just for you.</p>
+                <button class="btn btn-gold" onclick="start()">Begin the Journey</button>
+            </div>
+        </section>
+
+        <section class="page" id="page2">
+            <div class="card">
+                <div class="photo-wrap">
+                    <img src="img1.jpeg" class="memory-img">
+                </div>
+                <h1>My Greatest Teacher</h1>
+                <p>Thank you for showing me what it means to be hardworking and kind. Every lesson you taught me is a gift I carry every day.</p>
+                <button class="btn btn-outline" onclick="nav(1)">Back</button>
+                <button class="btn btn-gold" onclick="nav(3)">Next Memory</button>
+            </div>
+        </section>
+
+        <section class="page" id="page3">
+            <div class="card">
+                <div class="photo-wrap">
+                    <img src="img2.jpeg" class="memory-img">
+                </div>
+                <h1>Endless Laughs</h1>
+                <p>Life is so much brighter with your jokes and your smile. Thank you for making our home the happiest place to be.</p>
+                <button class="btn btn-outline" onclick="nav(2)">Back</button>
+                <button class="btn btn-gold" onclick="nav(4)">A Final Wish</button>
+            </div>
+        </section>
+
+        <section class="page" id="page4">
+            <div id="hearts-container"></div> <div class="card">
+                <h1>To Many More...</h1>
+                <p>May this year bring you all the peace, health, and laughter you deserve. We are so lucky to have you as the heart of our family.</p>
+                <div class="signature">With all my love, <br>Your daughter, Chanda</div>
+                <br>
+                <button class="btn btn-outline" onclick="nav(1)">Start Over</button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        let heartInterval; // Variable to store the interval timer
+
+        function start() {
+            document.getElementById('bgMusic').play();
+            nav(2);
+        }
+
+        function nav(pageNum) {
+            // Remove active status from all pages
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            // Activate target page
+            document.getElementById('page' + pageNum).classList.add('active');
+
+            // --- Hearts Management ---
+            stopHearts(); // Stop any existing heart interval immediately when moving
+
+            if (pageNum === 4) {
+                document.getElementById('hearts-container').style.display = 'block';
+                startHearts(); // Start cascading hearts
+            } else {
+                document.getElementById('hearts-container').style.display = 'none';
+            }
+        }
+
+        // --- Cascading Hearts Logic ---
+        function startHearts() {
+            const container = document.getElementById('hearts-container');
+            
+            // Function to create a single heart
+            const createHeart = () => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.style.left = Math.random() * 100 + '%'; // Random horizontal starting position
+                heart.style.animationDuration = (Math.random() * 3 + 2) + 's'; // Varies speed between 2-5s
+                heart.style.opacity = Math.random() * 0.5 + 0.5; // vary starting visibility
+
+                container.appendChild(heart);
+
+                // Remove heart from DOM after its animation finishes to prevent memory overload
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000); 
+            };
+
+            // Run createHeart once immediately
+            createHeart();
+            // Then run every 300ms
+            heartInterval = setInterval(createHeart, 300);
+        }
+
+        function stopHearts() {
+            clearInterval(heartInterval); // Stops new hearts from creating
+            const container = document.getElementById('hearts-container');
+            if (container) {
+                container.innerHTML = ''; // Clears existing hearts immediately
+            }
+        }
+    </script>
+</body>
+</html>
