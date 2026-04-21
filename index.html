@@ -201,6 +201,42 @@
         }
 
         audio { display: none; }
+        
+/* --- RESPONSIVE DESIGN CODE --- */
+
+@media (max-width: 600px) {
+    /* Shrink the main title so it doesn't wrap awkwardly */
+    h1 {
+        font-size: 2.2rem !important;
+    }
+
+    /* Make the memory card take up more width on small screens */
+    .card {
+        padding: 30px 20px !important;
+        border-radius: 20px !important;
+    }
+
+    /* Resize the photo so it doesn't overflow the screen */
+    .memory-img {
+        width: 250px !important;
+        height: 250px !important;
+    }
+
+    /* Stack buttons on top of each other if they are too wide */
+    .btn {
+        width: 100%;
+        margin: 10px 0 !important;
+        padding: 15px 20px !important;
+        font-size: 0.8rem !important;
+    }
+
+    /* Adjust the message text size for easier reading */
+    p {
+        font-size: 1rem !important;
+        line-height: 1.6 !important;
+    }
+}
+        
     </style>
 </head>
 <body>
